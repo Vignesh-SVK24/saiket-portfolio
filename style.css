@@ -399,13 +399,13 @@ a:hover {
   max-width: 44rem;
 }
 
-/* Dominant "Portfolio" Display Heading with Mask-Rise & Subtle Marigold/Chalk Shadow-Gradient */
+/* Dominant "Portfolio" Display Heading (Syne geometric display, swap-ready for Nevera) */
 .hero-portfolio-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(3.35rem, 9.8vw, 7.6rem);
-  font-weight: 700;
+  font-family: 'Nevera', 'Syne', 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.1rem, 8.8vw, 6.8rem);
   line-height: 0.98;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   margin: 0;
 }
 
@@ -416,17 +416,17 @@ a:hover {
     0 12px 26px rgba(236, 238, 239, 0.85);
 }
 
-/* Secondary Name Line */
+/* Secondary Name Line (Outfit bold display, swap-ready for Gebuk) */
 .hero-name-line {
-  font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
-  font-weight: 500;
+  font-family: 'Gebuk', 'Outfit', 'Space Grotesk', sans-serif;
+  font-size: clamp(1.35rem, 2.7vw, 1.95rem);
+  font-weight: 700;
   line-height: 1.25;
   color: var(--ink-black);
 }
 
 .hero-name-line strong {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .hero-name-line .accent-dot {
@@ -497,9 +497,11 @@ html.js-enabled .mask-line-2 {
 }
 
 .hero-intro {
-  max-width: 30rem;
-  font-size: 1.02rem;
-  line-height: 1.66;
+  font-family: 'Kiava', 'Cormorant Garamond', Georgia, serif;
+  max-width: 32rem;
+  font-size: clamp(1.18rem, 1.8vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.5;
   color: var(--ink-black);
 }
 
@@ -761,12 +763,14 @@ html.js-enabled .hero-enter-5 { animation-delay: 0.5s; }
    About Section — Open Editorial Spread + Solid Marigold Column
    ========================================================== */
 .about-bio-editorial {
-  font-size: clamp(1.06rem, 1.45vw, 1.18rem);
-  line-height: 1.85;
+  font-family: 'Kiava', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.28rem, 1.85vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.62;
   color: var(--ink-black);
   padding-left: 1.4rem;
   border-left: 3px solid var(--burnished-marigold);
-  max-width: 40rem;
+  max-width: 42rem;
 }
 
 .about-snapshot-card {
