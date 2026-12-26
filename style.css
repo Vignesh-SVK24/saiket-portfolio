@@ -1684,6 +1684,47 @@ html.js-enabled .reveal-item.is-visible {
     font-size: 0.95rem;
   }
 
+  /* Tablet: keep portrait cleanly framed beside text */
+  .hero-section.hero-spatial {
+    min-height: clamp(32rem, 72vh, 42rem);
+    max-height: none;
+  }
+
+  .hero-stage {
+    padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 3rem;
+  }
+
+  .hero-copy {
+    max-width: 24.5rem;
+  }
+
+  .hero-portrait-layer {
+    position: absolute;
+    right: -2%;
+    bottom: 0;
+    width: min(56vw, 31rem);
+    justify-content: flex-end;
+    align-items: flex-end;
+    transform: none !important;
+  }
+
+  .hero-portrait-img {
+    width: 100%;
+    height: auto;
+    max-height: min(74vh, 34rem);
+    object-fit: contain;
+    object-position: bottom right;
+  }
+
+  .project-image-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--petrol-border);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Mobile: stack cleanly and center portrait with full headroom */
   .hero-section.hero-spatial {
     flex-direction: column;
     align-items: stretch;
@@ -1697,7 +1738,7 @@ html.js-enabled .reveal-item.is-visible {
   }
 
   .hero-copy {
-    max-width: 36rem;
+    max-width: 100%;
   }
 
   .hero-overlay {
@@ -1711,35 +1752,31 @@ html.js-enabled .reveal-item.is-visible {
 
   .hero-portrait-layer {
     position: relative;
+    right: auto;
+    bottom: auto;
     width: 100%;
-    max-width: 32rem;
-    margin-inline: auto;
+    max-width: 24rem;
+    margin: 0.75rem auto 0;
     justify-content: center;
+    align-items: flex-end;
     transform: none !important;
     padding-inline: 0.75rem;
   }
 
   .hero-portrait-img {
-    max-height: 25rem;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
     object-position: bottom center;
+    filter: drop-shadow(-6px 10px 18px rgba(27, 59, 72, 0.16));
   }
 
-  .project-image-wrap {
-    border-right: none;
-    border-bottom: 1px solid var(--petrol-border);
-  }
-}
-
-@media (max-width: 767.98px) {
   .site-navbar.floating-nav,
   .btn-hero-secondary,
   .social-pill {
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-  }
-
-  .hero-portrait-img {
-    filter: drop-shadow(-6px 10px 18px rgba(27, 59, 72, 0.16));
   }
 
   .page-section {
@@ -1793,7 +1830,7 @@ html.js-enabled .reveal-item.is-visible {
   }
 
   .hero-portrait-img {
-    max-height: 19rem;
+    max-height: none;
   }
 
   .projects-carousel {

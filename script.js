@@ -421,7 +421,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contactForm');
   const formStatus = document.getElementById('formStatus');
   const messageInput = document.getElementById('contactMessage');
-  const charCountEl = document.getElementById('messageCharCount');
 
   if (contactForm) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -466,13 +465,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     ];
 
-    const updateCharCount = () => {
-      if (!messageInput || !charCountEl) return;
-      const count = messageInput.value.trim().length;
-      const label = count === 1 ? 'character' : 'characters';
-      charCountEl.textContent = `${count} ${label} (min 10)`;
-    };
-
     const validateField = (field) => {
       if (!field.input || !field.errorEl) return true;
       const trimmedValue = field.input.value.trim();
@@ -492,11 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
       field.errorEl.textContent = '';
       return true;
     };
-
-    if (messageInput) {
-      messageInput.addEventListener('input', updateCharCount);
-      updateCharCount();
-    }
 
     fields.forEach((field) => {
       if (!field.input) return;
@@ -541,7 +528,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       contactForm.reset();
       hasAttemptedSubmit = false;
-      updateCharCount();
 
       fields.forEach((field) => {
         if (!field.input || !field.errorEl) return;
