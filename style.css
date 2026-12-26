@@ -1279,68 +1279,85 @@ html.js-enabled .hero-enter-5 { animation-delay: 0.5s; }
   font-size: 0.88rem;
 }
 
-.carousel-toggle-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: rgba(236, 238, 239, 0.78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.toggle-svg {
-  flex-shrink: 0;
-}
-
-/* Tablet & Mobile slider spacing */
+/* Tablet & Mobile — preserve the SAME 3D perspective carousel with peeking side cards */
 @media (max-width: 991.98px) {
   .project-slide {
-    width: min(82%, 34rem);
+    width: min(78%, 32rem);
   }
 
   .project-slide.is-prev {
-    transform: translate3d(-58%, 0, -60px) scale(0.82) rotateY(6deg);
-    opacity: 0.45;
+    transform: translate3d(-62%, 0, -56px) scale(0.83) rotateY(7deg);
+    opacity: 0.54;
   }
 
   .project-slide.is-next {
-    transform: translate3d(58%, 0, -60px) scale(0.82) rotateY(-6deg);
-    opacity: 0.45;
+    transform: translate3d(62%, 0, -56px) scale(0.83) rotateY(-7deg);
+    opacity: 0.54;
   }
 }
 
 @media (max-width: 767.98px) {
   .slider-viewport {
-    padding-block: 0.75rem 1.25rem;
+    padding-block: 0.9rem 1.35rem;
+    perspective: 1100px;
   }
 
   .slider-track {
-    min-height: 27rem;
+    min-height: 26.5rem;
   }
 
   .project-slide {
-    width: 100%;
+    width: 76%;
+    max-width: 22rem;
+  }
+
+  .project-slide.is-active {
+    opacity: 1;
+    z-index: 4;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 
   .project-slide.is-prev {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(-105%, 0, 0) scale(0.95);
+    opacity: 0.52;
+    pointer-events: auto;
+    z-index: 2;
+    transform: translate3d(-74%, 0, -55px) scale(0.82) rotateY(8deg);
   }
 
   .project-slide.is-next {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(105%, 0, 0) scale(0.95);
+    opacity: 0.52;
+    pointer-events: auto;
+    z-index: 2;
+    transform: translate3d(74%, 0, -55px) scale(0.82) rotateY(-8deg);
   }
 
   .glass-slider-card {
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
+    border-radius: 1.2rem;
   }
 
   .slider-body {
-    padding: 1.35rem 1.35rem 1.45rem;
+    padding: 1.15rem 1.15rem 1.25rem;
+  }
+
+  .project-title {
+    font-size: 1.2rem;
+  }
+
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .tech-tag {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.6rem;
+  }
+
+  .btn-slider-cta {
+    padding: 0.52rem 1.15rem;
+    font-size: 0.86rem;
   }
 
   .slider-controls-bar {
@@ -1348,8 +1365,26 @@ html.js-enabled .hero-enter-5 { animation-delay: 0.5s; }
   }
 
   .slider-arrow-btn {
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .project-slide {
+    width: 78%;
+  }
+
+  .project-slide.is-prev {
+    transform: translate3d(-70%, 0, -50px) scale(0.8) rotateY(8deg);
+  }
+
+  .project-slide.is-next {
+    transform: translate3d(70%, 0, -50px) scale(0.8) rotateY(-8deg);
+  }
+
+  .slider-body {
+    padding: 1rem 1rem 1.1rem;
   }
 }
 

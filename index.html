@@ -95,15 +95,18 @@
     <!-- Home / Hero Section — Layered Spatial Composition -->
     <section id="home" class="hero-section hero-spatial" aria-labelledby="hero-heading">
 
-      <!-- Layer 1: Full-width Background Image (subtle parallax on desktop) -->
+      <!-- Layer 1: Full-width Background Image (vertical image on mobile, landscape on tablet/desktop) -->
       <div class="hero-bg-layer" aria-hidden="true">
-        <img
-          src="images/hero-bg.jpg"
-          alt=""
-          class="hero-bg-img"
-          decoding="async"
-          fetchpriority="high"
-        >
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="images/hero-bg-mobile.webp" type="image/webp">
+          <img
+            src="images/hero-bg.jpg"
+            alt=""
+            class="hero-bg-img"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </picture>
       </div>
 
       <!-- Layer 2: Subtle atmospheric overlay for text readability -->
@@ -611,28 +614,8 @@
             </button>
           </div>
 
-          <!-- Live region for screen readers + Autoplay Pause / Play Control -->
+          <!-- Live region for screen readers -->
           <p id="sliderLiveStatus" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
-          <div class="text-center mt-3">
-            <button
-              type="button"
-              id="sliderToggleBtn"
-              class="btn btn-outline-chalk btn-sm-custom carousel-toggle-btn spatial-btn"
-              aria-pressed="false"
-              aria-controls="projectsSlider"
-            >
-              <svg id="sliderToggleIcon" class="toggle-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-                <g id="iconPause">
-                  <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                  <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-                </g>
-                <g id="iconPlay" class="d-none">
-                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                </g>
-              </svg>
-              <span id="sliderToggleText">Pause Autoplay</span>
-            </button>
-          </div>
         </div>
       </div>
     </section>

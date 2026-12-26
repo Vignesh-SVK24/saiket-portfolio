@@ -254,27 +254,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. 3D Spatial Glass Projects Card Slider (arrows, dots, click side cards, drag/swipe, keyboard, autoplay)
+  // 8. Automatic infinite-loop 3D Projects Card Slider (no Play/Pause button; works on desktop & mobile)
   const sliderEl = document.getElementById('projectsSlider');
   const viewportEl = document.getElementById('sliderViewport');
   const slides = sliderEl ? Array.from(sliderEl.querySelectorAll('.project-slide')) : [];
   const dots = sliderEl ? Array.from(sliderEl.querySelectorAll('.slider-dot')) : [];
   const prevBtn = document.getElementById('sliderPrevBtn');
   const nextBtn = document.getElementById('sliderNextBtn');
-  const toggleBtn = document.getElementById('sliderToggleBtn');
-  const toggleText = document.getElementById('sliderToggleText');
-  const iconPause = document.getElementById('iconPause');
-  const iconPlay = document.getElementById('iconPlay');
   const liveStatus = document.getElementById('sliderLiveStatus');
 
   if (sliderEl && slides.length > 0) {
     const total = slides.length;
     let activeIndex = 0;
     let autoplayTimer = null;
-    let userPaused = prefersReducedMotion;
-    let isHovering = false;
-    let isFocused = false;
-    const AUTOPLAY_MS = 5000;
+    const AUTOPLAY_MS = 3500;
 
     const projectTitles = [
       'Space Colony: Frontier',
@@ -328,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startAutoplay = () => {
       stopAutoplay();
-      if (userPaused || isHovering || isFocused || prefersReducedMotion) return;
+      if (prefersReducedMotion) return;
       autoplayTimer = window.setInterval(() => {
         activeIndex = (activeIndex + 1) % total;
         renderSlides(false);
@@ -338,18 +331,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const goToSlide = (targetIdx, announce = true) => {
       activeIndex = ((targetIdx % total) + total) % total;
       renderSlides(announce);
+      // Restart interval cleanly so manual interaction never disables autoplay or causes double-jumps
       startAutoplay();
     };
 
-    const syncToggleUI = () => {
-      if (!toggleBtn || !toggleText || !iconPause || !iconPlay) return;
-      toggleBtn.setAttribute('aria-pressed', String(userPaused));
-      toggleText.textContent = userPaused ? 'Play Autoplay' : 'Pause Autoplay';
-      iconPause.classList.toggle('d-none', userPaused);
-      iconPlay.classList.toggle('d-none', !userPaused);
-    };
-
-    // Click side cards to navigate directly to them
+    // Click side cards to bring them into focus
     slides.forEach((slide, idx) => {
       slide.addEventListener('click', (event) => {
         if (idx !== activeIndex && !event.target.closest('a')) {
@@ -375,38 +361,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        userPaused = !userPaused;
-        syncToggleUI();
-        if (userPaused) {
-          stopAutoplay();
-        } else {
-          startAutoplay();
-        }
-      });
-    }
-
-    // Pause on hover & keyboard focus
-    sliderEl.addEventListener('mouseenter', () => {
-      isHovering = true;
-      stopAutoplay();
-    });
-    sliderEl.addEventListener('mouseleave', () => {
-      isHovering = false;
-      startAutoplay();
-    });
-    sliderEl.addEventListener('focusin', () => {
-      isFocused = true;
-      stopAutoplay();
-    });
-    sliderEl.addEventListener('focusout', (event) => {
-      if (!sliderEl.contains(event.relatedTarget)) {
-        isFocused = false;
-        startAutoplay();
-      }
-    });
-
     // Keyboard ArrowLeft / ArrowRight navigation
     sliderEl.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
@@ -418,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Pointer drag (desktop mouse) & touch swipe (mobile)
+    // Touch swipe (mobile) & pointer drag (desktop) without disabling autoplay
     if (viewportEl) {
       let startX = null;
       let startY = null;
@@ -441,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
         startY = null;
         pointerId = null;
 
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
           if (dx < 0) {
             goToSlide(activeIndex + 1);
           } else {
@@ -458,9 +412,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Initialize slider state
+    // Initialize and start continuous infinite autoplay immediately
     renderSlides(false);
-    syncToggleUI();
     startAutoplay();
   }
 
